@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Provider & Appointment Finder</title>
+
+    <!-- ============================
+         COMBINED CSS (PEACH, MAROON, ORANGE)
+    ============================= -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffe5d4; /* peach */
+            color: #4b0000; /* maroon */
+        }
+
+        header {
+            background-color: #800000; /* maroon */
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .search-section {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .search-section input {
+            padding: 10px;
+            width: 300px;
+            border: 2px solid #ff8c42; /* orange */
+            border-radius: 5px;
+        }
+
+        .search-section button {
+            background-color: #ff6f3c; /* orange shade */
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .results-section {
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .provider-card {
+            background: white;
+            border-left: 6px solid #ff6f3c;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .provider-card button {
+            background-color: #800000;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .appointment-section {
+            background: #fff2e6; /* light peach */
+            padding: 20px;
+            max-width: 500px;
+            margin: 20px auto;
+            border-radius: 10px;
+            border: 2px solid #ff8c42;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================
+         HEADER
+    ============================= -->
+    <header>
+        <h1>Local Healthcare Provider Finder</h1>
+    </header>
+
+    <!-- ============================
+         SEARCH BAR
+    ============================= -->
+    <section class="search-section">
+        <input type="text" id="searchInput" placeholder="Search for doctors, clinics...">
+        <button onclick="searchProviders()">Search</button>
+    </section>
+
+    <!-- ============================
+         SEARCH RESULTS
+    ============================= -->
+    <section id="results" class="results-section"></section>
+
+    <!-- ============================
+         APPOINTMENT BOOKING
+    ============================= -->
+    <section id="appointmentSection" class="appointment-section hidden">
+        <h2>Book Appointment</h2>
+        <p id="selectedProvider"></p>
+
+        <label>Date:</label>
+        <input type="date" id="dateInput"><br><br>
+
+        <label>Time:</label>
+        <input type="time" id="timeInput"><br><br>
+
+        <button onclick="confirmAppointment()">Confirm</button>
+    </section>
+
+
+    <!-- ============================
+         COMBINED JAVASCRIPT
+    ============================= -->
+    <script>
+        const providers = [
+            { name: "Dr. Asha Rao", specialty: "General Physician", location: "MG Road" },
+            { name: "City Healthcare Clinic", specialty: "Multi-specialty", location: "Indiranagar" },
+            { name: "Dr. Manish Kulkarni", specialty: "Dermatologist", location: "JP Nagar" }
+        ];
+
+        function searchProviders() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            const results = document.getElementById("results");
+            results.innerHTML = "";
+
+            const filtered = providers.filter(p =>
+                p.name.toLowerCase().includes(query) ||
+                p.specialty.toLowerCase().includes(query) ||
+                p.location.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                results.innerHTML = "<p>No providers found.</p>";
+                return;
+            }
+
+            filtered.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "provider-card";
+                card.innerHTML = `
+                    <h3>${p.name}</h3>
+                    <p><b>Specialty:</b> ${p.specialty}</p>
+                    <p><b>Location:</b> ${p.location}</p>
+                    <button onclick="bookAppointment('${p.name}')">Book Appointment</button>
+                `;
+                results.appendChild(card);
+            });
+        }
+
+        function bookAppointment(name) {
+            document.getElementById("appointmentSection").classList.remove("hidden");
+            document.getElementById("selectedProvider").innerText = "Provider: " + name;
+        }
+
+        function confirmAppointment() {
+            const date = document.getElementById("dateInput").value;
+            const time = document.getElementById("timeInput").value;
+
+            if (!date || !time) {
+                alert("Please select date and time.");
+                return;
+            }
+
+            alert("Appointment confirmed on " + date + " at " + time);
+        }
+    </script>
+
+</body>
+</html>
